@@ -1,24 +1,31 @@
 # MNIST neural networks
 
-I trained two fully connected NumPy networks with one hidden layer of 30 units. One classifies digits with softmax and cross-entropy; the other fits a scalar target, digit / 10, using mean squared error.
+Implemented two fully connected neural networks in NumPy and trained them on MNIST using SGD.
 
-## What I found
+- Classification: 784 → 30 → 10, sigmoid hidden layer, softmax output and cross-entropy loss.
+- Regression: 784 → 30 → 1, linear output, target = digit / 10 and mean squared error.
 
-![MNIST test accuracy over training steps](figures/test-accuracy.png)
+In the notebook, the input pixels are standardized using the mean and standard deviation of the training data.
 
-In this run, the classifier went from about 85% at the first recorded step to about 96.5% test accuracy. It improved overall, but not every time I measured it.
+## Classification
 
-![Training and test MSE for the scalar regressor](figures/regression-loss.png)
+![Test accuracy against training steps](figures/test-accuracy.png)
 
-The regressor's test MSE fell from about 0.04 to about 0.01. The linear fit gives 0.0315 test MSE with a ridge penalty of 1e-7. The two runs used different training-set sizes (50,000 for the network, 60,000 for the linear fit), so that is not a matched-data comparison.
+Test accuracy reaches about 96.5% in the run above.
 
-![Scalar prediction approaching 0.4 for one digit four](figures/digit-four-regression.png)
+## Regression
 
-For this image of a 4, the prediction starts near 0.8 and moves toward 0.4 over ten epochs, with noticeable swings between measurements.
+![Training and test MSE](figures/regression-loss.png)
 
-## Run it
+The test MSE of the neural network decreases to around 0.01. For comparison, linear regression, using all 60,000 training and validation images and a small ridge term (λ = 10⁻⁷), gives a test MSE of 0.0315. The neural network was trained on 50,000 images instead.
 
-Open [mnist.ipynb](mnist.ipynb) in Colab or Jupyter for the standardized-input experiments. The plots above are from earlier local runs, not a fresh run of the notebook.
+![Evolution of the prediction for an image of a four](figures/digit-four-regression.png)
+
+Prediction of a digit 4 over the first 10 epochs. The true value is 0.4.
+
+## Code
+
+[mnist.ipynb](mnist.ipynb) contains the experiments and figures from previous local runs.
 
 ~~~sh
 pip install -r requirements.txt
@@ -27,6 +34,6 @@ python src/mnist_classification_and_regression/run2.py
 python src/mnist_classification_and_regression/run_2a.py
 ~~~
 
-The scripts expect [mnist.pkl.gz](https://raw.githubusercontent.com/mnielsen/neural-networks-and-deep-learning/master/data/mnist.pkl.gz) in data/. The notebook can download it.
+For the scripts, place [mnist.pkl.gz](https://raw.githubusercontent.com/mnielsen/neural-networks-and-deep-learning/master/data/mnist.pkl.gz) in `data/`. The notebook can download it.
 
-Based on PHY359 coursework at U of T. The original network structure and MNIST loader draw on [Michael Nielsen's code](https://github.com/mnielsen/neural-networks-and-deep-learning).
+PHY359, University of Toronto. Network structure and data loader adapted from [Michael Nielsen's sample code](https://github.com/mnielsen/neural-networks-and-deep-learning).
