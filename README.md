@@ -17,7 +17,7 @@ Test accuracy reaches about 96.5% in the run above.
 
 ![Training and test MSE](figures/regression-loss.png)
 
-The test MSE of the neural network decreases to around 0.01. For comparison, linear regression, using all 60,000 training and validation images and a small ridge term (λ = 10⁻⁷), gives a test MSE of 0.0315. The neural network was trained on 50,000 images instead.
+The training MSE of the neural network was 0.008 and the test MSE was 0.0095. For linear regression, the MSE obtained was 0.0315, using all 60,000 training and validation images and a small ridge term (λ = 10⁻⁷). The neural network used 50,000 training images.
 
 ![Evolution of the prediction for an image of a four](figures/digit-four-regression.png)
 
